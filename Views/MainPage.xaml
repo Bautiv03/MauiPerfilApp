@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:MauiApp3.ViewModels"
+    x:Class="MauiApp3.MainPage">
+
+    <ContentPage.BindingContext>
+        <viewmodels:ProfileViewModel/>
+    </ContentPage.BindingContext>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Image Source="{Binding ImageUrl}" HeightRequest="150" WidthRequest="150"
+                   Aspect="AspectFill" HorizontalOptions="Center"/>
+
+            <Entry Placeholder="Nombre"
+                   Text="{Binding Name, Mode=TwoWay}"/>
+
+            <Entry Placeholder="Edad"
+                   Keyboard="Numeric"
+                   Text="{Binding Age, Mode=TwoWay}"/>
+
+            <Editor Placeholder="Descripción"
+                    AutoSize="TextChanges"
+                    Text="{Binding Description, Mode=TwoWay}"/>
+
+            <Button Text="Guardar"
+                    Command="{Binding SaveCommand}"
+                    BackgroundColor="LightBlue"
+                    CornerRadius="10"/>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
